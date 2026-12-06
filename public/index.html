@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10111a">
+    <title>Mafiya — do'stlar bilan o'yna</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Mafiya bosh sahifa">
+                <span class="brand-mark">M</span>
+                <span>MAFIYA<span class="brand-dot">.</span></span>
+            </a>
+            <span class="network-label"><span class="online-dot"></span> LAN MULTIPLAYER</span>
+        </header>
+
+        <section id="lobby" class="view">
+            <div class="hero">
+                <p class="eyebrow">ISHONCH. SHUBHA. STRATEGIYA.</p>
+                <h1>Kimga ishonasiz?</h1>
+                <p class="hero-copy">Do'stlaringizni to'plang va shahardagi mafiya kimligini aniqlang.</p>
+            </div>
+            <div class="lobby-grid">
+                <form id="roomForm" class="panel lobby-panel">
+                    <label for="playerName">O'yinchi ismi</label>
+                    <input id="playerName" maxlength="24" autocomplete="nickname" placeholder="Masalan, Jasur" required>
+                    <label for="roomIdInput">Xona ID</label>
+                    <input id="roomIdInput" maxlength="16" autocomplete="off" placeholder="Masalan, TUN777" required>
+                    <label for="roomPassInput">Xona paroli</label>
+                    <input id="roomPassInput" type="password" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Kamida 4 belgi" required>
+                    <div class="button-row">
+                        <button class="button button-primary" type="button" id="createRoomBtn">Xona yaratish</button>
+                        <button class="button button-secondary" type="button" id="joinRoomBtn">Xonaga qo'shilish</button>
+                    </div>
+                    <p class="form-hint">O'yin boshlanishi uchun kamida 4 kishi kerak. Parolni do'stlaringiz bilan ulashing.</p>
+                </form>
+                <aside class="panel howto">
+                    <p class="eyebrow">QANDAY O'YNALADI</p>
+                    <div class="howto-item"><span>01</span><p><b>Jamoangizni tuzing</b><br>Bir kishi xona yaratadi, qolganlar ID va parol bilan qo'shiladi.</p></div>
+                    <div class="howto-item"><span>02</span><p><b>Rolingizni yashiring</b><br>Har kim o'z maxfiy rolini ko'radi. Mafiyani topish uchun kuzating.</p></div>
+                    <div class="howto-item"><span>03</span><p><b>Shaharni qutqaring</b><br>Kunduzi bahslashing, ovoz bering va kechasi tirik qoling.</p></div>
+                    <div class="role-legend"><span><i class="legend-dot mafia"></i> Mafiya</span><span><i class="legend-dot doctor"></i> Shifokor</span><span><i class="legend-dot town"></i> Tinch aholi</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="room" class="view hidden">
+            <div class="room-heading panel">
+                <div>
+                    <p class="eyebrow">SIZNING XONANGIZ</p>
+                    <h1 id="displayRoomCode">—</h1>
+                    <p class="muted">Xona ID va parolni do'stlaringizga yuboring.</p>
+                </div>
+                <div class="room-actions">
+                    <button id="copyRoomBtn" class="button button-secondary" type="button">ID ni nusxalash</button>
+                    <button id="leaveRoomBtn" class="button button-quiet" type="button">Xonadan chiqish</button>
+                </div>
+            </div>
+            <div id="gameOverBanner" class="game-over-banner hidden" role="status"></div>
+            <div class="room-grid">
+                <section class="panel players-panel">
+                    <div class="section-title">
+                        <div><p class="eyebrow">RO'YXAT</p><h2>O'yinchilar</h2></div>
+                        <span id="playerCount" class="count-badge">0 / 12</span>
+                    </div>
+                    <div id="playersList" class="players-list"></div>
+                    <button id="startBtn" class="button button-primary full-width hidden" type="button">O'yinni boshlash <span>→</span></button>
+                    <p id="waitingMsg" class="waiting-note">Xona egasi o'yinni boshlashini kuting.</p>
+                </section>
+                <section id="gamePanel" class="panel game-panel hidden">
+                    <div class="section-title">
+                        <div><p id="phaseEyebrow" class="eyebrow">O'YIN HOLATI</p><h2 id="phaseTitle">Tun</h2></div>
+                        <span id="dayBadge" class="count-badge">1-kun</span>
+                    </div>
+                    <div id="roleCard" class="role-card hidden">
+                        <span id="roleIcon" class="role-icon">?</span>
+                        <div><small>SIZNING MAXFIY ROLINGIZ</small><strong id="roleName"></strong><span id="roleHint"></span></div>
+                    </div>
+                    <p id="phaseMessage" class="phase-message"></p>
+                    <div id="nightControls" class="controls hidden">
+                        <label for="nightTarget">Nishonni tanlang</label>
+                        <div class="inline-controls">
+                            <select id="nightTarget"></select>
+                            <button id="nightActionBtn" class="button button-primary" type="button">Tanlash</button>
+                        </div>
+                        <p id="nightActionStatus" class="form-hint"></p>
+                    </div>
+                    <div id="dayControls" class="controls hidden">
+                        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+                        <form id="chatForm" class="inline-controls">
+                            <input id="chatInput" maxlength="500" placeholder="Fikringizni yozing..." autocomplete="off">
+                            <button class="button button-secondary" type="submit">Yuborish</button>
+                        </form>
+                        <button id="startVotingBtn" class="button button-primary full-width hidden" type="button">Muhokamani tugatish · Ovoz berish</button>
+                    </div>
+                    <div id="votingControls" class="controls hidden">
+                        <p id="voteProgress" class="form-hint"></p>
+                        <div id="votingList" class="voting-list"></div>
+                        <button id="skipVoteBtn" class="button button-quiet full-width" type="button">Ovoz bermaslik</button>
+                    </div>
+                    <p id="deadNotice" class="dead-notice hidden">Siz o'yindan chiqdingiz. Endi faqat tomosha qilishingiz mumkin.</p>
+                </section>
+            </div>
+        </section>
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+        <footer class="footer">MAFIYA <span>·</span> LAN orqali o'ynang, do'stlaringizni chaqiring.</footer>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" defer></script>
+</body>
+</html>

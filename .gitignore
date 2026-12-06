@@ -1,0 +1,34 @@
+﻿# Secrets & Env
+.env
+.env.*
+!.env.example
+
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.class
+.pytest_cache/
+
+# Build & Logs
+dist/
+build/
+*.log
+
+# Local DB & Sessions & Downloads
+*.db
+*.sqlite
+*.sqlite3
+*.session
+*.session-journal
+downloads/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
